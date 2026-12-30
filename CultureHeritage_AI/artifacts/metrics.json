@@ -1,0 +1,607 @@
+{
+  "source": "https://www.kaggle.com/datasets/mfrancis23/museum-of-modern-art-collection",
+  "data_sha256": "bbbdda2d7fd1ac3f4e792affad0dc941ed87e5161b11c546afb79ab504c9fe75",
+  "seed": 42,
+  "trained_at_utc": "2026-12-24T20:49:10.350317+00:00",
+  "audit": {
+    "rows_raw": 138161,
+    "columns_raw": 29,
+    "rows_selected": 124968,
+    "rows_useful": 123891,
+    "rows_unique_label": 91244,
+    "rows_clean": 91190,
+    "ambiguous_removed": 54,
+    "feature_count": 12,
+    "raw_classes": {
+      "Photograph": 32916,
+      "Print": 31855,
+      "Illustrated Book": 27266,
+      "Drawing": 13371,
+      "Design": 12011,
+      "Architecture": 3462,
+      "Mies van der Rohe Archive": 3418,
+      "Video": 2549,
+      "Painting": 2362,
+      "Sculpture": 1725,
+      "Multiple": 1159,
+      "Periodical": 928,
+      "Frank Lloyd Wright Archive": 865,
+      "Installation": 851,
+      "Film": 841,
+      "Audio": 790,
+      "(not assigned)": 696,
+      "Ephemera": 545,
+      "Work on Paper": 393,
+      "Media": 39,
+      "Performance": 31,
+      "Textile": 27,
+      "Poster": 25,
+      "Digital": 10,
+      "Collage": 9,
+      "Photography Research/Reference": 4,
+      "Graphic Design": 4,
+      "Film (object)": 3,
+      "Furniture and Interiors": 2,
+      "Publication": 2,
+      "Software": 1,
+      "Architectural Model": 1
+    },
+    "clean_classes": {
+      "Print": 24642,
+      "Illustrated Book": 21027,
+      "Photograph": 18929,
+      "Drawing": 10650,
+      "Design": 9673,
+      "Architecture": 2351,
+      "Painting": 2255,
+      "Sculpture": 1663
+    },
+    "raw_missing_percent": {
+      "Title": 0.03,
+      "Artist": 0.95,
+      "ConstituentID": 0.95,
+      "ArtistBio": 4.38,
+      "Nationality": 0.95,
+      "BeginDate": 0.95,
+      "EndDate": 0.95,
+      "Gender": 0.95,
+      "Date": 1.61,
+      "Medium": 7.41,
+      "Dimensions": 7.3,
+      "CreditLine": 1.83,
+      "AccessionNumber": 0.0,
+      "Classification": 0.0,
+      "Department": 0.0,
+      "DateAcquired": 5.16,
+      "Cataloged": 0.0,
+      "ObjectID": 0.0,
+      "URL": 37.81,
+      "ThumbnailURL": 45.51,
+      "Circumference (cm)": 99.99,
+      "Depth (cm)": 90.02,
+      "Diameter (cm)": 98.94,
+      "Height (cm)": 13.13,
+      "Length (cm)": 99.46,
+      "Weight (kg)": 99.79,
+      "Width (cm)": 13.79,
+      "Seat Height (cm)": 100.0,
+      "Duration (sec.)": 98.38
+    },
+    "columns": [
+      "Title",
+      "Artist",
+      "ConstituentID",
+      "ArtistBio",
+      "Nationality",
+      "BeginDate",
+      "EndDate",
+      "Gender",
+      "Date",
+      "Medium",
+      "Dimensions",
+      "CreditLine",
+      "AccessionNumber",
+      "Classification",
+      "Department",
+      "DateAcquired",
+      "Cataloged",
+      "ObjectID",
+      "URL",
+      "ThumbnailURL",
+      "Circumference (cm)",
+      "Depth (cm)",
+      "Diameter (cm)",
+      "Height (cm)",
+      "Length (cm)",
+      "Weight (kg)",
+      "Width (cm)",
+      "Seat Height (cm)",
+      "Duration (sec.)"
+    ]
+  },
+  "split": {
+    "train": 72952,
+    "validation": 9119,
+    "test": 9119
+  },
+  "classes": [
+    "Architecture",
+    "Design",
+    "Drawing",
+    "Illustrated Book",
+    "Painting",
+    "Photograph",
+    "Print",
+    "Sculpture"
+  ],
+  "selection_metric": "validation macro F1",
+  "best_model": "XGBoost",
+  "quick_mode": false,
+  "tuning": [
+    {
+      "model": "Random Forest",
+      "params": {
+        "n_estimators": 75,
+        "max_depth": 14,
+        "min_samples_leaf": 3
+      },
+      "seconds": 2.82,
+      "accuracy": 0.7937273823884198,
+      "precision_macro": 0.7404059882181487,
+      "recall_macro": 0.7819504522064986,
+      "f1_macro": 0.7371739718774041,
+      "f1_weighted": 0.806466666111862
+    },
+    {
+      "model": "Random Forest",
+      "params": {
+        "n_estimators": 110,
+        "max_depth": 22,
+        "min_samples_leaf": 2
+      },
+      "seconds": 7.98,
+      "accuracy": 0.8726834082684505,
+      "precision_macro": 0.8023904727666231,
+      "recall_macro": 0.8437906588037365,
+      "f1_macro": 0.812402477900128,
+      "f1_weighted": 0.875878641987067
+    },
+    {
+      "model": "XGBoost",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.12
+      },
+      "seconds": 12.72,
+      "accuracy": 0.9082136199144643,
+      "precision_macro": 0.8928084902020386,
+      "recall_macro": 0.8311486658401684,
+      "f1_macro": 0.8526386087821554,
+      "f1_weighted": 0.9060481767419429
+    },
+    {
+      "model": "XGBoost",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 6,
+        "learning_rate": 0.1
+      },
+      "seconds": 23.13,
+      "accuracy": 0.9332163614431407,
+      "precision_macro": 0.9111949622159314,
+      "recall_macro": 0.8688539682838896,
+      "f1_macro": 0.8868851303642767,
+      "f1_weighted": 0.9322516934838743
+    }
+  ],
+  "selected": {
+    "Random Forest": {
+      "model": "Random Forest",
+      "params": {
+        "n_estimators": 110,
+        "max_depth": 22,
+        "min_samples_leaf": 2
+      },
+      "seconds": 7.98,
+      "accuracy": 0.8726834082684505,
+      "precision_macro": 0.8023904727666231,
+      "recall_macro": 0.8437906588037365,
+      "f1_macro": 0.812402477900128,
+      "f1_weighted": 0.875878641987067
+    },
+    "XGBoost": {
+      "model": "XGBoost",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 6,
+        "learning_rate": 0.1
+      },
+      "seconds": 23.13,
+      "accuracy": 0.9332163614431407,
+      "precision_macro": 0.9111949622159314,
+      "recall_macro": 0.8688539682838896,
+      "f1_macro": 0.8868851303642767,
+      "f1_weighted": 0.9322516934838743
+    }
+  },
+  "baseline": {
+    "accuracy": 0.27020506634499397,
+    "precision_macro": 0.033775633293124246,
+    "recall_macro": 0.125,
+    "f1_macro": 0.05318138651471985,
+    "f1_weighted": 0.11495904057222917
+  },
+  "results": {
+    "Random Forest": {
+      "accuracy": 0.8834302006798991,
+      "precision_macro": 0.8230198645754074,
+      "recall_macro": 0.8603501789241172,
+      "f1_macro": 0.8306456327098957,
+      "f1_weighted": 0.8860499955581437,
+      "roc_auc_macro_ovr": 0.9865050335112455
+    },
+    "XGBoost": {
+      "accuracy": 0.9365061958548087,
+      "precision_macro": 0.9212884880566587,
+      "recall_macro": 0.8807905770532638,
+      "f1_macro": 0.8981092632290963,
+      "f1_weighted": 0.9356313743533318,
+      "roc_auc_macro_ovr": 0.9937153807866276
+    }
+  },
+  "confusion_matrices": {
+    "Random Forest": [
+      [
+        141,
+        9,
+        43,
+        0,
+        3,
+        8,
+        5,
+        26
+      ],
+      [
+        5,
+        796,
+        22,
+        7,
+        0,
+        3,
+        33,
+        101
+      ],
+      [
+        15,
+        2,
+        1009,
+        4,
+        14,
+        6,
+        9,
+        6
+      ],
+      [
+        2,
+        48,
+        7,
+        1879,
+        0,
+        5,
+        148,
+        14
+      ],
+      [
+        0,
+        2,
+        9,
+        0,
+        207,
+        0,
+        0,
+        8
+      ],
+      [
+        5,
+        15,
+        12,
+        18,
+        0,
+        1808,
+        34,
+        1
+      ],
+      [
+        11,
+        227,
+        38,
+        98,
+        2,
+        9,
+        2065,
+        14
+      ],
+      [
+        1,
+        5,
+        2,
+        1,
+        2,
+        0,
+        4,
+        151
+      ]
+    ],
+    "XGBoost": [
+      [
+        159,
+        11,
+        38,
+        0,
+        2,
+        10,
+        10,
+        5
+      ],
+      [
+        5,
+        814,
+        19,
+        10,
+        0,
+        6,
+        100,
+        13
+      ],
+      [
+        4,
+        1,
+        1029,
+        10,
+        7,
+        3,
+        8,
+        3
+      ],
+      [
+        0,
+        4,
+        6,
+        2015,
+        0,
+        4,
+        72,
+        2
+      ],
+      [
+        1,
+        2,
+        14,
+        2,
+        200,
+        0,
+        4,
+        3
+      ],
+      [
+        2,
+        2,
+        8,
+        9,
+        0,
+        1864,
+        8,
+        0
+      ],
+      [
+        0,
+        33,
+        16,
+        77,
+        0,
+        9,
+        2328,
+        1
+      ],
+      [
+        1,
+        16,
+        4,
+        1,
+        4,
+        1,
+        8,
+        131
+      ]
+    ]
+  },
+  "classification_reports": {
+    "Random Forest": {
+      "Architecture": {
+        "precision": 0.7833333333333333,
+        "recall": 0.6,
+        "f1-score": 0.6795180722891566,
+        "support": 235.0
+      },
+      "Design": {
+        "precision": 0.7210144927536232,
+        "recall": 0.8231644260599793,
+        "f1-score": 0.7687107677450506,
+        "support": 967.0
+      },
+      "Drawing": {
+        "precision": 0.8835376532399299,
+        "recall": 0.9474178403755869,
+        "f1-score": 0.9143633892161305,
+        "support": 1065.0
+      },
+      "Illustrated Book": {
+        "precision": 0.9362232187344295,
+        "recall": 0.8934854969091773,
+        "f1-score": 0.9143552311435523,
+        "support": 2103.0
+      },
+      "Painting": {
+        "precision": 0.9078947368421053,
+        "recall": 0.915929203539823,
+        "f1-score": 0.9118942731277533,
+        "support": 226.0
+      },
+      "Photograph": {
+        "precision": 0.9831430125067971,
+        "recall": 0.9550977284733227,
+        "f1-score": 0.9689174705251876,
+        "support": 1893.0
+      },
+      "Print": {
+        "precision": 0.8986074847693647,
+        "recall": 0.8380681818181818,
+        "f1-score": 0.8672826543469131,
+        "support": 2464.0
+      },
+      "Sculpture": {
+        "precision": 0.470404984423676,
+        "recall": 0.9096385542168675,
+        "f1-score": 0.6201232032854209,
+        "support": 166.0
+      },
+      "accuracy": 0.8834302006798991,
+      "macro avg": {
+        "precision": 0.8230198645754074,
+        "recall": 0.8603501789241172,
+        "f1-score": 0.8306456327098957,
+        "support": 9119.0
+      },
+      "weighted avg": {
+        "precision": 0.8937031890133617,
+        "recall": 0.8834302006798991,
+        "f1-score": 0.8860499955581437,
+        "support": 9119.0
+      }
+    },
+    "XGBoost": {
+      "Architecture": {
+        "precision": 0.9244186046511628,
+        "recall": 0.676595744680851,
+        "f1-score": 0.7813267813267813,
+        "support": 235.0
+      },
+      "Design": {
+        "precision": 0.9218573046432617,
+        "recall": 0.8417786970010341,
+        "f1-score": 0.88,
+        "support": 967.0
+      },
+      "Drawing": {
+        "precision": 0.9074074074074074,
+        "recall": 0.9661971830985916,
+        "f1-score": 0.9358799454297408,
+        "support": 1065.0
+      },
+      "Illustrated Book": {
+        "precision": 0.9486817325800376,
+        "recall": 0.9581550166428912,
+        "f1-score": 0.9533948426780222,
+        "support": 2103.0
+      },
+      "Painting": {
+        "precision": 0.9389671361502347,
+        "recall": 0.8849557522123894,
+        "f1-score": 0.9111617312072893,
+        "support": 226.0
+      },
+      "Photograph": {
+        "precision": 0.9826041117554033,
+        "recall": 0.9846804014791336,
+        "f1-score": 0.9836411609498681,
+        "support": 1893.0
+      },
+      "Print": {
+        "precision": 0.91725768321513,
+        "recall": 0.9448051948051948,
+        "f1-score": 0.9308276689324271,
+        "support": 2464.0
+      },
+      "Sculpture": {
+        "precision": 0.8291139240506329,
+        "recall": 0.7891566265060241,
+        "f1-score": 0.808641975308642,
+        "support": 166.0
+      },
+      "accuracy": 0.9365061958548087,
+      "macro avg": {
+        "precision": 0.9212884880566587,
+        "recall": 0.8807905770532638,
+        "f1-score": 0.8981092632290963,
+        "support": 9119.0
+      },
+      "weighted avg": {
+        "precision": 0.9365251625556729,
+        "recall": 0.9365061958548087,
+        "f1-score": 0.9356313743533318,
+        "support": 9119.0
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.1.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  },
+  "nationalities": [
+    "american",
+    "french",
+    "german",
+    "british",
+    "unknown",
+    "spanish",
+    "italian",
+    "russian",
+    "japanese",
+    "swiss",
+    "dutch",
+    "mexican",
+    "belgian",
+    "austrian",
+    "nationality unknown",
+    "argentine",
+    "brazilian",
+    "czech",
+    "canadian",
+    "colombian",
+    "venezuelan",
+    "chilean",
+    "polish",
+    "danish",
+    "south african",
+    "israeli",
+    "swedish",
+    "finnish",
+    "norwegian",
+    "cuban",
+    "australian",
+    "chinese",
+    "hungarian",
+    "yugoslav",
+    "indian",
+    "uruguayan",
+    "portuguese",
+    "peruvian",
+    "ukrainian",
+    "croatian",
+    "latvian",
+    "korean",
+    "guatemalan",
+    "costa rican",
+    "lebanese",
+    "scottish",
+    "romanian",
+    "ivorian",
+    "turkish",
+    "egyptian"
+  ]
+}

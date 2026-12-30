@@ -1,0 +1,9 @@
+.venv/
+.pdm-python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+data/raw/*.csv
+data/raw/*.zip
+.DS_Store
