@@ -1,4 +1,4 @@
-# CultureHeritage AI
+# CultureHeritage 
 **Cultural Artwork Classification Using Machine Learning**
 
 | Identitas | Keterangan |
